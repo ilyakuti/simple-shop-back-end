@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="icon" type="image/x-icon" href="assets/images/icons/favicon.ico">
-    <link rel="icon" type="apple-touch-icon" href="assets/images/icons/favicon.ico">
+    <link rel="stylesheet" href="{% static "css/base.css" %}">
+    <link rel="stylesheet" href="{% static "css/navbar.css" %}">
+    <link rel="stylesheet" href="{% static "css/responsive.css" %}">
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    <link rel="stylesheet" href="{% static "css/footer.css" %}">
+    <link rel="icon" type="image/x-icon" href="{% static "assets/images/icons/favicon.ico" %}">
+    <link rel="icon" type="apple-touch-icon" href="{% static "assets/images/icons/favicon.ico" %}">
     <title>simple shop</title>
 </head>
 <body>
@@ -49,126 +50,25 @@
          <section>
             <div class="products">
                 <!-- PRODUCT -->
+                {% for product in product %}
                 <div class="product">
                     <div class="image-product">
-                        <img src="assets/images/image product/galaxy-s25-ultra.jpg" alt="">
+                        <img src="{{ product.product_image.url }}" alt="">
                     </div>
                     <div class="product-name">
-                        Galaxy S25 Ultra
+                        {{ product.product_name }}
                     </div>
                     <div class="product-price">
-                        $ 1299.00
+                        $ {{ product.product_price }}
                     </div>
                     <div class="product-description">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-                        Sunt nostrum dolores porro earum veniam aut nobis, 
-                        optio nihil quisquam, assumenda, reprehenderit amet totam. 
-                        Unde, velit.
+                        {{ product.product_description }}
                     </div>
                     <div class="product-btn">
                         <a href="#">Add to card</a>
                     </div>
                 </div>
-                <div class="product">
-                    <div class="image-product">
-                        <img src="assets/images/image product/galaxy-s25-ultra.jpg" alt="">
-                    </div>
-                    <div class="product-name">
-                        Galaxy S25 Ultra
-                    </div>
-                    <div class="product-price">
-                        $ 1299.00
-                    </div>
-                    <div class="product-description">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-                        Sunt nostrum dolores porro earum veniam aut nobis, 
-                        optio nihil quisquam, assumenda, reprehenderit amet totam. 
-                        Unde, velit.
-                    </div>
-                    <div class="product-btn">
-                        <a href="#">Add to card</a>
-                    </div>
-                </div>
-                <div class="product">
-                    <div class="image-product">
-                        <img src="assets/images/image product/galaxy-s25-ultra.jpg" alt="">
-                    </div>
-                    <div class="product-name">
-                        Galaxy S25 Ultra
-                    </div>
-                    <div class="product-price">
-                        $ 1299.00
-                    </div>
-                    <div class="product-description">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-                        Sunt nostrum dolores porro earum veniam aut nobis, 
-                        optio nihil quisquam, assumenda, reprehenderit amet totam. 
-                        Unde, velit.
-                    </div>
-                    <div class="product-btn">
-                        <a href="#">Add to card</a>
-                    </div>
-                </div>
-                <div class="product">
-                    <div class="image-product">
-                        <img src="assets/images/image product/galaxy-s25-ultra.jpg" alt="">
-                    </div>
-                    <div class="product-name">
-                        Galaxy S25 Ultra
-                    </div>
-                    <div class="product-price">
-                        $ 1299.00
-                    </div>
-                    <div class="product-description">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-                        Sunt nostrum dolores porro earum veniam aut nobis, 
-                        optio nihil quisquam, assumenda, reprehenderit amet totam. 
-                        Unde, velit.
-                    </div>
-                    <div class="product-btn">
-                        <a href="#">Add to card</a>
-                    </div>
-                </div>
-                <div class="product">
-                    <div class="image-product">
-                        <img src="assets/images/image product/galaxy-s25-ultra.jpg" alt="">
-                    </div>
-                    <div class="product-name">
-                        Galaxy S25 Ultra
-                    </div>
-                    <div class="product-price">
-                        $ 1299.00
-                    </div>
-                    <div class="product-description">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-                        Sunt nostrum dolores porro earum veniam aut nobis, 
-                        optio nihil quisquam, assumenda, reprehenderit amet totam. 
-                        Unde, velit.
-                    </div>
-                    <div class="product-btn">
-                        <a href="#">Add to card</a>
-                    </div>
-                </div>
-                <div class="product">
-                    <div class="image-product">
-                        <img src="assets/images/image product/galaxy-s25-ultra.jpg" alt="">
-                    </div>
-                    <div class="product-name">
-                        Galaxy S25 Ultra
-                    </div>
-                    <div class="product-price">
-                        $ 1299.00
-                    </div>
-                    <div class="product-description">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. 
-                        Sunt nostrum dolores porro earum veniam aut nobis, 
-                        optio nihil quisquam, assumenda, reprehenderit amet totam. 
-                        Unde, velit.
-                    </div>
-                    <div class="product-btn">
-                        <a href="#">Add to card</a>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
          </section>
     </main>
