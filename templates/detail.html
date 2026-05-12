@@ -57,15 +57,19 @@
                     <div class="product-meta">
                         <div class="meta-item">
                             <div class="meta-label">Brand:</div>
-                            <div class="meta-value">Apple</div>
+                            <div class="meta-value"> {{ product.product_brand }} </div>
                         </div>
                         <div class="meta-item">
                             <div class="meta-label">Model:</div>
-                            <div class="meta-value">mini</div>
+                            <div class="meta-value"> {{ product.product_model }} </div>
                         </div>
                         <div class="meta-item">
                             <div class="meta-label">Availability:</div>
+                            {% if product.product_availability == True %}
                             <div class="meta-value" style="color: green;">Yes</div>
+                            {% elif product.product_availability != True %}
+                            <div class="meta-value" style="color: red;">No</div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
