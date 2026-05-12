@@ -65,7 +65,7 @@
                         {{ product.product_description }}
                     </div>
                     <div class="product-btn">
-                        <a href="#">Add to card</a>
+                        <a href=" {% url "detailpage_url" product.id %} ">Add to card</a>
                     </div>
                 </div>
                 {% endfor %}

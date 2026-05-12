@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static "css/base.css" %}">
+    <link rel="stylesheet" href="{% static "css/navbar.css" %}">
+    <link rel="stylesheet" href="{% static "css/responsive.css" %}">
+    <link rel="stylesheet" href="{% static "css/detail.css" %}">
+    <link rel="stylesheet" href="{% static "css/footer.css" %}">
+    <link rel="icon" type="image/x-icon" href="{% static "assets/images/icons/favicon.ico" %}">
+    <link rel="icon" type="apple-touch-icon" href="{% static "assets/images/icons/favicon.ico" %}">
+    <title> {{ product.product_name }} </title>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav">
+            <div class="site-name">
+                <p id="simple-blue">Simple</p>
+                <p id="shop-red">Shop</p>
+            </div>
+            <div>
+                <form method="get" class="search-box">
+                    <input type="text" placeholder="Search for product...">
+                    <button type="submit">
+                        Search
+                    </button>
+                </form>
+            </div>
+            <div class="nav-links">
+                <a href="{% url "homepage_url" %}">Home</a>
+                <a href="#">Products</a>
+                <a href="#">Cart</a>
+                <a href="#">Categorise</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <section class="header">
+            <div>
+                <a href="{% url "homepage_url" %}">Home</a> > <a href="#">Products</a> > <a href="#">Product Name</a>
+            </div>
+        </section>
+        <section class="section-detail">
+            <div class="detail">
+                <div class="image-product">
+                    <img src="{{ product.product_image.url }}" alt="image product">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-name"> {{ product.product_name }} </h2>
+                    <h3 class="product-price">$ {{ product.product_price }}</h3>
+                    <p class="product-description">
+                        {{ product.product_description }}
+                    </p>
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <div class="meta-label">Brand:</div>
+                            <div class="meta-value">Apple</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Model:</div>
+                            <div class="meta-value">mini</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Availability:</div>
+                            <div class="meta-value" style="color: green;">Yes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
